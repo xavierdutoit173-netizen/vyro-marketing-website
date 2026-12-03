@@ -1,0 +1,187 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * Fonts are self-hosted through @fontsource packages so no visitor data goes to a font CDN.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+@import "@fontsource-variable/sora";
+@import "@fontsource-variable/manrope";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-display: "Sora Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-elevated: var(--elevated);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-brand-cyan: var(--brand-cyan);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+/* One premium dark theme taken from the Vyro logo. Contrast checked: text >= 6.6:1 on every surface. */
+:root,
+.dark {
+  --radius: 0.875rem;
+  --background: oklch(0.203 0.041 256.8);
+  --foreground: oklch(0.971 0.007 247.9);
+  --card: oklch(0.239 0.05 257.5);
+  --card-foreground: oklch(0.971 0.007 247.9);
+  --elevated: oklch(0.278 0.055 255.6);
+  --popover: oklch(0.239 0.05 257.5);
+  --popover-foreground: oklch(0.971 0.007 247.9);
+  --primary: oklch(0.832 0.162 169.2);
+  --primary-foreground: oklch(0.223 0.038 174);
+  --brand-cyan: oklch(0.789 0.132 200.4);
+  --secondary: oklch(0.278 0.055 255.6);
+  --secondary-foreground: oklch(0.971 0.007 247.9);
+  --muted: oklch(0.278 0.055 255.6);
+  --muted-foreground: oklch(0.751 0.041 254.3);
+  --accent: oklch(0.278 0.055 255.6);
+  --accent-foreground: oklch(0.971 0.007 247.9);
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: oklch(0.323 0.054 258.3);
+  --input: oklch(0.323 0.054 258.3);
+  --ring: oklch(0.832 0.162 169.2);
+  --chart-1: oklch(0.832 0.162 169.2);
+  --chart-2: oklch(0.789 0.132 200.4);
+  --chart-3: oklch(0.751 0.041 254.3);
+  --chart-4: oklch(0.885 0.115 173.8);
+  --chart-5: oklch(0.6 0.118 184.704);
+  --sidebar: oklch(0.239 0.05 257.5);
+  --sidebar-foreground: oklch(0.971 0.007 247.9);
+  --sidebar-primary: oklch(0.832 0.162 169.2);
+  --sidebar-primary-foreground: oklch(0.223 0.038 174);
+  --sidebar-accent: oklch(0.278 0.055 255.6);
+  --sidebar-accent-foreground: oklch(0.971 0.007 247.9);
+  --sidebar-border: oklch(0.323 0.054 258.3);
+  --sidebar-ring: oklch(0.832 0.162 169.2);
+
+  --gradient-brand: linear-gradient(135deg, var(--primary), var(--brand-cyan));
+  --shadow-glow: 0 20px 60px -20px color-mix(in oklab, var(--primary) 55%, transparent);
+  --shadow-card: 0 30px 80px -40px color-mix(in oklab, black 80%, transparent);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.03em;
+  }
+  ::selection {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@utility text-gradient {
+  background-image: var(--gradient-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility bg-brand-gradient {
+  background-image: var(--gradient-brand);
+}
+
+@utility shadow-glow {
+  box-shadow: var(--shadow-glow);
+}
+
+@utility shadow-card {
+  box-shadow: var(--shadow-card);
+}
+
+@utility bg-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--foreground) 6%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--foreground) 6%, transparent) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+@utility glass {
+  background: color-mix(in oklab, var(--card) 70%, transparent);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@utility animate-marquee {
+  animation: marquee 40s linear infinite;
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(30px, -40px, 0) scale(1.08); }
+}
+@utility animate-float-slow {
+  animation: float-slow 14s ease-in-out infinite;
+}
